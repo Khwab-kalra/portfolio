@@ -771,13 +771,15 @@ footer .thesis {
 }
 
 </style>
+<link rel="stylesheet" href="./labs.css">
+<script type="module" src="./labs.js"></script>
 </head>
 <body>
 
 <!-- ============ TICKER ============ -->
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker-label">LIVE</div>
-  <div class="ticker-track">
+<div class="ticker-wrap">
+  <div class="ticker-label" aria-hidden="true">LIVE</div>
+  <div class="ticker-track" aria-hidden="true">
     <!-- duplicated for seamless loop -->
     <span class="ticker-item"><span class="tag">NYU.TANDON</span><span class="val">MS CS · Distributed Systems · ML · DL</span><span class="glyph">▸</span><span class="val">in progress</span></span>
     <span class="ticker-item"><span class="tag">ERICSSON</span><span class="val">AI platform · 99.9% uptime · 50+ services</span><span class="glyph">▲</span><span class="val">stable</span></span>
@@ -977,6 +979,100 @@ footer .thesis {
     </p>
 
     <div class="proj-list">
+      <article class="proj lab" id="forge">
+        <div class="proj-id">LAB-01</div>
+        <div class="proj-body">
+          <h3 class="name">AI Eval Forge</h3>
+          <p class="desc">Can an AI analyst tell a cost increase from a plausible story about its cause? Audit Tesla’s quarterly results, test an answer and explore aluminum price risk.</p>
+          <div class="lab-actions">
+            <a href="https://forge-cost-intelligence-kh.roundedsundae2048.chatgpt.site/">Launch Forge</a>
+            <a href="https://forge-cost-intelligence-kh.roundedsundae2048.chatgpt.site/#eval">Open Eval lab</a>
+          </div>
+          <details>
+            <summary>Try a cost check here</summary>
+            <div class="bench">
+              <p class="caption">Forge snapshot · Tesla · Q3 2026 vs Q2 2026</p>
+              <p>R&amp;D rose from $2,371M to $2,761M. An analyst claims aluminum prices drove the increase. What can you verify from these figures?</p>
+              <div class="controls">
+                <label>R&amp;D change
+                  <select id="amount">
+                    <option value="-390">−$390M</option>
+                    <option value="390">+$390M</option>
+                    <option value="423">+$423M</option>
+                  </select>
+                </label>
+                <label>Aluminum as the cause
+                  <select id="cause">
+                    <option value="confirmed">Confirmed</option>
+                    <option value="unproven">Unproven</option>
+                  </select>
+                </label>
+                <button type="button" id="check-cost">Check answer</button>
+              </div>
+              <p role="status" id="feedback"></p>
+              <p class="caption">Two illustrative checks using a fixed statement. The full app scores six fields.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="proj lab" id="negative-certificates">
+        <div class="proj-id">LAB-02</div>
+        <div class="proj-body">
+          <h3 class="name">Negative Certificates</h3>
+          <p class="desc">Can any allowed change to a forecast cut its expected squared loss by more than 0.03? Give a decision tree one more split and watch the answer change.</p>
+          <div class="lab-actions">
+            <a href="https://github.com/Khwab-kalra/negative-certificates">Research repository</a>
+            <a href="https://github.com/Khwab-kalra/negative-certificates/blob/df908fd57249bb0157fbada46f33fcab220e59c2/GUIDE.md">Read the guide</a>
+          </div>
+          <details>
+            <summary>Explore the repair tree</summary>
+            <div class="bench">
+              <p class="caption">Illustrative synthetic data · fixed audit counts</p>
+              <p>Start at a forecast of 0.5. Try one split, then switch to the weaker signal. Compare the known best gain with what a sample can establish.</p>
+              <div class="controls">
+                <label>Pattern
+                  <select id="pattern">
+                    <option value="xor">Noisy parity</option>
+                    <option value="boundary">Weak parity</option>
+                  </select>
+                </label>
+                <label>Max depth
+                  <select id="depth">
+                    <option value="0">0 · No splits</option>
+                    <option value="1">1 · One split</option>
+                    <option value="2">2 · Two levels</option>
+                  </select>
+                </label>
+                <label>Labels per cell
+                  <select id="samples">
+                    <option>32</option>
+                    <option selected>512</option>
+                    <option>8192</option>
+                  </select>
+                </label>
+              </div>
+              <div role="status" aria-atomic="true">
+                <h4 id="decision"></h4>
+                <p id="reason"></p>
+                <div class="scale" aria-hidden="true"><span id="interval"></span><i></i></div>
+                <p class="caption">Gain scale 0 – 0.5 · brass band = 95% bounds · vertical line = 0.03</p>
+              </div>
+              <table>
+                <caption>Four equally likely cells</caption>
+                <thead><tr><th scope="col">x, z</th><th scope="col">True P(1)</th><th scope="col">Ones</th><th scope="col">Best forecast¹</th></tr></thead>
+                <tbody id="cells"></tbody>
+              </table>
+              <p id="rule"></p>
+              <p>¹ The best rule uses known probabilities for illustration. The audit uses only the observed counts. Each split tests the sign of x or z. Leaves can keep 0.5 or predict 0.5 ± 0.4 times either sign.</p>
+              <p class="caption">Assume independent fair signs and independent Bernoulli labels within each cell. For each fixed sample size, the study’s Hoeffding bound covers 16 cells together at 95% confidence. Comparing sizes does not give a joint 95% guarantee.</p>
+              <p class="caption">This walkthrough uses two synthetic examples from the repository. It does not run the real-data experiments. All 40 depth-two logistic baseline audits in the study were inconclusive at 0.03.</p>
+            </div>
+          </details>
+          <p class="credit">Independent, AI-assisted follow-up to a course report by Khwab Kalra, Lisa Liu and Garvin Huang. Working research, not peer-reviewed.</p>
+        </div>
+      </article>
+
       <article class="proj reveal">
         <div class="proj-id">ID-01</div>
         <div class="proj-body">
