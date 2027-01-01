@@ -772,7 +772,9 @@ footer .thesis {
 
 </style>
 <link rel="stylesheet" href="./labs.css">
+<link rel="stylesheet" href="./graph.css">
 <script type="module" src="./labs.js"></script>
+<script defer src="./graph.js"></script>
 </head>
 <body>
 
@@ -806,7 +808,21 @@ footer .thesis {
   </button>
 </div>
 
-<main>
+<nav class="site-nav" aria-label="Portfolio">
+  <div class="wrap">
+    <a href="#home" aria-label="Khwab Kalra, home" class="initials">K<span>/</span>K</a>
+    <div class="sections">
+      <a href="#map">Graph</a>
+      <a href="#trajectory">Trajectory</a>
+      <a href="#work">Work</a>
+      <a href="#systems">Projects</a>
+      <a href="#training">Training</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <div class="reading" aria-hidden="true"></div>
+</nav>
+<main id="home">
 
 <!-- ============ HERO ============ -->
 <section class="hero">
@@ -822,6 +838,7 @@ footer .thesis {
       <div class="status">OPEN TO ROLES · AUG 2026</div>
     </div>
 
+    <div class="intro">
     <h1 class="reveal">
       Applied AI engineer.<br>
       Building the <span class="accent">systems</span> finance<br>
@@ -840,6 +857,16 @@ footer .thesis {
       <a href="mailto:kk6194@nyu.edu" class="btn-ghost">EMAIL ME →</a>
     </div>
 
+    </div>
+    <div id="map" role="region" aria-label="Project knowledge graph">
+      <div class="map-head">
+        <h2>Project graph</h2>
+        <a href="#systems">List view</a>
+      </div>
+      <p id="map-help">Select a node to explore. Use arrow keys to move between nodes.</p>
+      <div id="network" role="group" aria-describedby="map-help" aria-label="Projects"></div>
+      <div class="map-key">09 projects · Lines show shared topics</div>
+    </div>
     <div class="hero-foot">
       <span>INDEX 01 / TRAJECTORY · 02 / WORK · 03 / SYSTEMS · 04 / TRAINING · 05 / CONTACT</span>
       <span>v1.0 · BUILD 2026.08</span>
@@ -848,7 +875,7 @@ footer .thesis {
 </section>
 
 <!-- ============ TRAJECTORY ============ -->
-<section>
+<section id="trajectory">
   <div class="wrap">
     <div class="eyebrow reveal">01 — TRAJECTORY</div>
     <h2 class="section-title reveal">
@@ -892,7 +919,7 @@ footer .thesis {
 </section>
 
 <!-- ============ WORK ============ -->
-<section>
+<section id="work">
   <div class="wrap">
     <div class="eyebrow reveal">02 — WORK</div>
     <h2 class="section-title reveal">
@@ -967,7 +994,7 @@ footer .thesis {
 </section>
 
 <!-- ============ PROJECTS ============ -->
-<section>
+<section id="systems">
   <div class="wrap">
     <div class="eyebrow reveal">03 — SYSTEMS</div>
     <h2 class="section-title reveal">
@@ -978,6 +1005,7 @@ footer .thesis {
       Selected work across applied AI, machine learning, statistical analysis and embedded systems.
     </p>
 
+    <a class="map-link" href="#map">Explore the project graph</a>
     <div class="proj-list">
       <article class="proj lab" id="forge">
         <div class="proj-id">LAB-01</div>
@@ -1056,7 +1084,7 @@ footer .thesis {
                 <h4 id="decision"></h4>
                 <p id="reason"></p>
                 <div class="scale" aria-hidden="true"><span id="interval"></span><i></i></div>
-                <p class="caption">Gain scale 0 – 0.5 · brass band = 95% bounds · vertical line = 0.03</p>
+                <p class="caption">Gain scale 0 – 0.5 · green band = 95% bounds · vertical line = 0.03</p>
               </div>
               <table>
                 <caption>Four equally likely cells</caption>
@@ -1140,7 +1168,7 @@ footer .thesis {
 </section>
 
 <!-- ============ EDUCATION ============ -->
-<section>
+<section id="training">
   <div class="wrap">
     <div class="eyebrow reveal">04 — TRAINING</div>
     <h2 class="section-title reveal">
@@ -1212,7 +1240,7 @@ footer .thesis {
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact">
+<section class="contact" id="contact">
   <div class="wrap">
     <h2 class="reveal">Let's talk.</h2>
 
@@ -1307,5 +1335,17 @@ footer .thesis {
   }
 </script>
 
+<dialog id="reader" aria-labelledby="project-title">
+  <div class="reader-bar">
+    <span id="position"></span>
+    <button type="button" id="dismiss">Close ×</button>
+  </div>
+  <div class="reader-scroll" tabindex="0" role="region" aria-label="Scrollable project details">
+    <div id="project-content"></div>
+    <h3 class="topic-label">Connected projects</h3>
+    <div id="neighbors"></div>
+  </div>
+  <div class="switcher" role="group" aria-label="Scroll through projects"></div>
+</dialog>
 </body>
 </html>
