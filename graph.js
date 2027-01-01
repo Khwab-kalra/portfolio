@@ -117,6 +117,32 @@
     projects[i].shortcut = shortcut
     rail.append(shortcut)
   })
+  // Reuse the same articles and lab state for the featured entry points.
+  document.querySelectorAll('[data-project]').forEach(button => {
+    const i = projects.findIndex(item => item.id === button.dataset.project)
+    button.setAttribute('aria-haspopup','dialog')
+    button.addEventListener('click', () => {
+      inspect(i)
+      const demo = projects[i].card.querySelector('details')
+      if (demo) demo.open = true
+    })
+  })
+  // Preserve direct links into the now collapsible project and timeline sections.
+  function revealTarget() {
+    const target = $(location.hash.slice(1))
+    const fold = target?.closest('details')
+    if (fold) {
+      fold.open = true
+      target.scrollIntoView()
+    }
+  }
+  window.addEventListener('hashchange', revealTarget)
+  document.querySelectorAll('a[href="#map"], a[href="#systems"], a[href="#trajectory"]').forEach(link => {
+    link.addEventListener('click', () => {
+      $(link.hash.slice(1)).closest('details').open = true
+    })
+  })
+  revealTarget()
   network.addEventListener('keydown', event => {
     const index = [...network.querySelectorAll('button')].indexOf(event.target)
     const next = {

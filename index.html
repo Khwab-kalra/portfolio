@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Khwab Kalra — Applied AI Engineer · Finance</title>
-<meta name="description" content="Khwab Kalra. MS Computer Science, NYU Tandon '28. Building the systems finance runs on." />
+<meta name="description" content="Khwab Kalra, MS Computer Science at NYU Tandon. Applied AI, financial analysis and model evaluation. Seeking a summer internship." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet">
@@ -135,45 +135,7 @@ section {
 
 section:first-of-type { border-top: none; }
 
-/* ===== Top ticker (live feel strip) ===== */
-
-.ticker-wrap {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
-  overflow: hidden;
-  height: 36px;
-  display: flex;
-  align-items: center;
-}
-
-.ticker-label {
-  flex-shrink: 0;
-  padding: 0 16px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--brass);
-  border-right: 1px solid var(--rule-strong);
-  height: 100%;
-  display: flex;
-  align-items: center;
-}
-
-.ticker-track {
-  display: flex;
-  white-space: nowrap;
-  animation: ticker-scroll 48s linear infinite;
-  will-change: transform;
-  flex: 1;
-  min-width: 0;
-}
-
-/* Theme toggle — sits at the far right of the ticker bar */
+/* Theme toggle */
 .theme-toggle {
   flex-shrink: 0;
   height: 100%;
@@ -201,96 +163,6 @@ section:first-of-type { border-top: none; }
 }
 :root[data-theme="light"] .theme-toggle .dot { background: var(--brass); }
 .theme-toggle .mode-label { font-weight: 500; }
-
-.ticker-item {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  color: var(--ink-dim);
-  padding: 0 28px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.ticker-item .tag { color: var(--ink-mute); letter-spacing: 0.05em; }
-.ticker-item .val { color: var(--ink); }
-.ticker-item .glyph { color: var(--verdigris); font-size: 10px; }
-
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; transform: translateX(0); }
-}
-
-/* ===== Hero ===== */
-
-.hero {
-  padding-top: 120px;
-  padding-bottom: var(--section-pad);
-  border-top: none;
-}
-
-.hero-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  color: var(--ink-dim);
-  letter-spacing: 0.04em;
-  margin-bottom: 64px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.hero-meta .left { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.hero-meta .status {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 4px 10px;
-  border: 1px solid var(--rule-strong);
-  border-radius: 2px;
-  color: var(--ink);
-}
-.hero-meta .status::before {
-  content: '';
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--verdigris);
-  box-shadow: 0 0 8px var(--verdigris);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-meta .status::before { animation: none; }
-}
-
-.hero h1 {
-  font-family: var(--f-display);
-  font-weight: 600;
-  font-size: clamp(40px, 7vw, var(--t-4xl));
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  max-width: 14ch;
-  color: var(--ink);
-}
-
-.hero h1 .accent { color: var(--brass); }
-
-.hero-quote {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-size: var(--t-lg);
-  color: var(--ink-dim);
-  max-width: 48ch;
-  margin-top: 40px;
-  line-height: 1.6;
-}
 
 .hero-actions {
   margin-top: 48px;
@@ -341,19 +213,6 @@ section:first-of-type { border-top: none; }
 .btn-ghost:hover {
   color: var(--ink);
   border-bottom-color: var(--ink);
-}
-
-.hero-foot {
-  margin-top: 80px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  color: var(--ink-mute);
-  letter-spacing: 0.08em;
-  flex-wrap: wrap;
-  gap: 16px;
 }
 
 /* ===== Section primitives ===== */
@@ -736,23 +595,6 @@ footer .thesis {
   color: var(--ink-dim);
 }
 
-/* ===== Reveal animation ===== */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 800ms cubic-bezier(0.2, 0.6, 0.2, 1),
-              transform 800ms cubic-bezier(0.2, 0.6, 0.2, 1);
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
-
 /* ===== Focus ===== */
 
 :focus-visible {
@@ -764,8 +606,6 @@ footer .thesis {
 
 @media (max-width: 720px) {
   :root { --gutter: 20px; }
-  .hero { padding-top: 88px; }
-  .hero h1 { font-size: clamp(34px, 9vw, 56px); }
   .section-title { margin-bottom: 40px; }
   .role-meta { grid-template-columns: 1fr 1fr; }
 }
@@ -773,92 +613,79 @@ footer .thesis {
 </style>
 <link rel="stylesheet" href="./labs.css">
 <link rel="stylesheet" href="./graph.css">
+<link rel="stylesheet" href="./portfolio.css">
 <script type="module" src="./labs.js"></script>
 <script defer src="./graph.js"></script>
 </head>
 <body>
 
-<!-- ============ TICKER ============ -->
-<div class="ticker-wrap">
-  <div class="ticker-label" aria-hidden="true">LIVE</div>
-  <div class="ticker-track" aria-hidden="true">
-    <!-- duplicated for seamless loop -->
-    <span class="ticker-item"><span class="tag">NYU.TANDON</span><span class="val">MS CS · Distributed Systems · ML · DL</span><span class="glyph">▸</span><span class="val">in progress</span></span>
-    <span class="ticker-item"><span class="tag">ERICSSON</span><span class="val">AI platform · 99.9% uptime · 50+ services</span><span class="glyph">▲</span><span class="val">stable</span></span>
-    <span class="ticker-item"><span class="tag">LANGGRAPH</span><span class="val">3 agents · 1,600 hrs/yr reclaimed</span><span class="glyph">▲</span><span class="val">running</span></span>
-    <span class="ticker-item"><span class="tag">BEDROCK</span><span class="val">RAG · semantic cache · −25% tokens</span><span class="glyph">●</span><span class="val">online</span></span>
-    <span class="ticker-item"><span class="tag">CICD</span><span class="val">3 weeks → 20 min</span><span class="glyph">▲</span><span class="val">faster</span></span>
-    <span class="ticker-item"><span class="tag">GRE.Q</span><span class="val">170 / 170</span><span class="glyph">■</span><span class="val">verified</span></span>
-    <span class="ticker-item"><span class="tag">TOEFL</span><span class="val">118 / 120</span><span class="glyph">■</span><span class="val">verified</span></span>
-    <span class="ticker-item"><span class="tag">GITHUB</span><span class="val">12 repos · last push today</span><span class="glyph">▸</span><span class="val">active</span></span>
-    <!-- duplicate -->
-    <span class="ticker-item"><span class="tag">NYU.TANDON</span><span class="val">MS CS · Distributed Systems · ML · DL</span><span class="glyph">▸</span><span class="val">in progress</span></span>
-    <span class="ticker-item"><span class="tag">ERICSSON</span><span class="val">AI platform · 99.9% uptime · 50+ services</span><span class="glyph">▲</span><span class="val">stable</span></span>
-    <span class="ticker-item"><span class="tag">LANGGRAPH</span><span class="val">3 agents · 1,600 hrs/yr reclaimed</span><span class="glyph">▲</span><span class="val">running</span></span>
-    <span class="ticker-item"><span class="tag">BEDROCK</span><span class="val">RAG · semantic cache · −25% tokens</span><span class="glyph">●</span><span class="val">online</span></span>
-    <span class="ticker-item"><span class="tag">CICD</span><span class="val">3 weeks → 20 min</span><span class="glyph">▲</span><span class="val">faster</span></span>
-    <span class="ticker-item"><span class="tag">GRE.Q</span><span class="val">170 / 170</span><span class="glyph">■</span><span class="val">verified</span></span>
-    <span class="ticker-item"><span class="tag">TOEFL</span><span class="val">118 / 120</span><span class="glyph">■</span><span class="val">verified</span></span>
-    <span class="ticker-item"><span class="tag">GITHUB</span><span class="val">12 repos · last push today</span><span class="glyph">▸</span><span class="val">active</span></span>
-  </div>
-  <!-- ✅ THEME TOGGLE BUTTON (was missing – now added) -->
-  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-    <span class="dot"></span>
-    <span class="mode-label">LIGHT</span>
-  </button>
-</div>
-
+<a href="#featured" class="skip">Skip to featured projects</a>
 <nav class="site-nav" aria-label="Portfolio">
   <div class="wrap">
     <a href="#home" aria-label="Khwab Kalra, home" class="initials">K<span>/</span>K</a>
     <div class="sections">
-      <a href="#map">Graph</a>
-      <a href="#trajectory">Trajectory</a>
-      <a href="#work">Work</a>
-      <a href="#systems">Projects</a>
-      <a href="#training">Training</a>
+      <a href="#featured">Projects</a>
+      <a href="#work">Experience</a>
+      <a href="#training">Education</a>
       <a href="#contact">Contact</a>
     </div>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+    <span class="dot"></span>
+    <span class="mode-label">LIGHT</span>
+  </button>
   </div>
   <div class="reading" aria-hidden="true"></div>
 </nav>
-<main id="home">
-
-<!-- ============ HERO ============ -->
+<main id="home" tabindex="-1">
 <section class="hero">
   <div class="wrap">
-    <div class="hero-meta">
-      <div class="left">
-        <span>KHWAB KALRA</span>
-        <span style="color: var(--ink-mute);">·</span>
-        <span>APPLIED AI · FINANCE</span>
-        <span style="color: var(--ink-mute);">·</span>
-        <span>NEW YORK</span>
+    <div>
+      <p class="eyebrow">Seeking a summer internship</p>
+      <h1>Khwab Kalra<span>.</span></h1>
+      <p class="pitch">I build and evaluate AI systems for financial analysis, from reconciling reports to checking the evidence behind an answer.</p>
+      <div class="hero-actions">
+        <a href="resume.pdf" class="btn-resume" download>Download résumé</a>
+        <a href="mailto:kk6194@nyu.edu">kk6194@nyu.edu</a>
       </div>
-      <div class="status">OPEN TO ROLES · AUG 2026</div>
     </div>
+    <dl class="profile">
+      <div><dt>Education</dt><dd>MS Computer Science · NYU Tandon</dd></div>
+      <div><dt>Experience</dt><dd><a href="#trajectory">AI &amp; Intelligent Automation Engineer · Ericsson</a></dd></div>
+      <div><dt>Location</dt><dd>New York, NY</dd></div>
+    </dl>
+  </div>
+</section>
 
-    <div class="intro">
-    <h1 class="reveal">
-      Applied AI engineer.<br>
-      Building the <span class="accent">systems</span> finance<br>
-      runs on.
-    </h1>
-
-    <p class="hero-quote reveal">
-      From circuits to language models — same instinct, different substrate.
-      EE taught me to see systems. CS is teaching me to give them language.
-    </p>
-
-    <div class="hero-actions reveal">
-      <a href="resume.pdf" class="btn-resume" download>
-        <span class="arrow">↓</span> RESUME.pdf
-      </a>
-      <a href="mailto:kk6194@nyu.edu" class="btn-ghost">EMAIL ME →</a>
+<section id="featured" tabindex="-1">
+  <div class="wrap">
+    <div class="feature-head">
+      <h2 class="section-title">Featured projects</h2>
+      <div class="project-views"><a href="#map">Graph</a><a href="#systems">Explore all 9</a></div>
     </div>
-
+    <div class="features">
+      <article>
+        <p class="kind">Financial analysis</p>
+        <h3>AI Eval Forge</h3>
+        <p>Check an analyst’s answer against Tesla’s quarterly statements. Six checks separate arithmetic errors from unsupported claims about costs.</p>
+        <div class="actions"><a href="https://forge-cost-intelligence-kh.roundedsundae2048.chatgpt.site/">Launch Forge</a><button data-project="LAB-01">Try cost check</button></div>
+      </article>
+      <article>
+        <p class="kind">Learning theory</p>
+        <h3>Negative Certificates</h3>
+        <p>Explore how one tree split changes the best possible gain in a synthetic example. All 40 real-data depth-two audits of the logistic baseline were inconclusive at 0.03.</p>
+        <div class="actions"><a href="https://github.com/Khwab-kalra/negative-certificates">Repository</a><button data-project="LAB-02">Try tree demo</button></div>
+      </article>
+      <article>
+        <p class="kind">Model inference</p>
+        <h3>Inference Engineering</h3>
+        <p>Follow a local Qwen3-0.6B model through inspection and compression experiments in Python and Jupyter notebooks.</p>
+        <div class="actions"><a href="https://github.com/Khwab-kalra/Inference_Engineering">Notebooks</a><button data-project="ID-07">View details</button></div>
+      </article>
     </div>
-    <div id="map" role="region" aria-label="Project knowledge graph">
+    <div class="catalogs">
+      <details class="catalog">
+        <summary>Project graph <span>9 connected projects</span></summary>
+    <div id="map" role="region" aria-label="Project knowledge graph" tabindex="-1">
       <div class="map-head">
         <h2>Project graph</h2>
         <a href="#systems">List view</a>
@@ -867,145 +694,11 @@ footer .thesis {
       <div id="network" role="group" aria-describedby="map-help" aria-label="Projects"></div>
       <div class="map-key">09 projects · Lines show shared topics</div>
     </div>
-    <div class="hero-foot">
-      <span>INDEX 01 / TRAJECTORY · 02 / WORK · 03 / SYSTEMS · 04 / TRAINING · 05 / CONTACT</span>
-      <span>v1.0 · BUILD 2026.08</span>
-    </div>
-  </div>
-</section>
 
-<!-- ============ TRAJECTORY ============ -->
-<section id="trajectory">
-  <div class="wrap">
-    <div class="eyebrow reveal">01 — TRAJECTORY</div>
-    <h2 class="section-title reveal">
-      Electrical engineering taught me <span class="accent">systems</span>.<br>
-      Computer science is teaching me to give them language.
-    </h2>
-
-    <div class="timeline">
-      <div class="timeline-row reveal">
-        <div class="yr">2019 — 23</div>
-        <div class="what">B.Tech Electrical Engineering</div>
-        <div class="where">NIT HAMIRPUR</div>
-        <div class="note">Control systems, signal processing, microprocessors — a foundation in how hardware reasons about the physical world.</div>
-      </div>
-      <div class="timeline-row reveal">
-        <div class="yr">2021</div>
-        <div class="what">Research Intern — Computer Vision</div>
-        <div class="where">NIT WARANGAL</div>
-        <div class="note">Deep learning object detection pipeline. 84.2% IoU, 0.81 F1. Published in contactless biometric recognition.</div>
-      </div>
-      <div class="timeline-row reveal">
-        <div class="yr">2022</div>
-        <div class="what">Software Engineering Intern</div>
-        <div class="where">ORACLE FINANCIAL SERVICES</div>
-        <div class="note">Shipped seven enterprise banking applications. The first time engineering met a balance sheet.</div>
-      </div>
-      <div class="timeline-row reveal">
-        <div class="yr">2023 — present</div>
-        <div class="what">AI & Intelligent Automation Engineer</div>
-        <div class="where">ERICSSON GLOBAL · NOIDA</div>
-        <div class="note">Architecting the AI platform behind 50+ production services. LangChain, LangGraph, Bedrock. Production LLM systems at scale.</div>
-      </div>
-      <div class="timeline-row reveal">
-        <div class="yr">2026 — 28</div>
-        <div class="what">M.S. Computer Science</div>
-        <div class="where">NYU TANDON · NEW YORK</div>
-        <div class="note">Distributed systems, ML, DL, CV, HCI. GPA 4.0 expected. Building toward applied AI in finance.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ WORK ============ -->
-<section id="work">
-  <div class="wrap">
-    <div class="eyebrow reveal">02 — WORK</div>
-    <h2 class="section-title reveal">
-      Three roles. One through-line:<br>
-      make <span class="accent">slow</span> things fast,<br>
-      and <span class="accent">manual</span> things automated.
-    </h2>
-
-    <!-- Ericsson -->
-    <article class="role reveal">
-      <div class="role-head">
-        <div>
-          <div class="role-co">ERICSSON GLOBAL INDIA · CURRENT</div>
-          <div class="role-title">AI & Intelligent Automation Engineer</div>
-        </div>
-        <div class="role-when">NOV 2023 — PRESENT</div>
-      </div>
-      <p class="role-desc">
-        Architecting the AI/ML platform that powers 50+ production services across Ericsson's enterprise stack. The work sits at the intersection of LLM systems, distributed infrastructure, and the kind of reliability a tier-one telecom demands. Building agents that actually ship, not just demos.
-      </p>
-      <div class="role-meta">
-        <div class="metric"><span class="num">99.9%</span><span class="lbl">UPTIME · 50+ SERVICES</span></div>
-        <div class="metric"><span class="num">3 wk → 20 min</span><span class="lbl">DEPLOYMENT CYCLE</span></div>
-        <div class="metric"><span class="num">−35%</span><span class="lbl">MANUAL RECONCILIATION</span></div>
-        <div class="metric"><span class="num">−25%</span><span class="lbl">LLM TOKEN COSTS</span></div>
-        <div class="metric"><span class="num">1,600 hrs/yr</span><span class="lbl">SME WORKLOAD SAVED</span></div>
-        <div class="metric"><span class="num">+20%</span><span class="lbl">RESPONSE ACCURACY</span></div>
-      </div>
-      <div class="role-stack"><span>STACK</span> &nbsp; Python · LangChain · LangGraph · AWS Bedrock · SageMaker · ECS · Lambda · DynamoDB · PostgreSQL · Pinecone · PgVector · Docker · Kubernetes · Terraform · FastAPI · MLflow</div>
-    </article>
-
-    <!-- Oracle -->
-    <article class="role reveal">
-      <div class="role-head">
-        <div>
-          <div class="role-co">ORACLE FINANCIAL SERVICES · INTERNSHIP</div>
-          <div class="role-title">Software Engineering Intern</div>
-        </div>
-        <div class="role-when">JUN — JUL 2022</div>
-      </div>
-      <p class="role-desc">
-        Deployed seven enterprise banking applications on Oracle RAD with PL/SQL backends. Hardened transactional logic with proper error handling. The first time I saw engineering move money.
-      </p>
-      <div class="role-meta">
-        <div class="metric"><span class="num">7</span><span class="lbl">BANKING APPS SHIPPED</span></div>
-        <div class="metric"><span class="num">1 of 120</span><span class="lbl">SELECTED FOR INTERNSHIP</span></div>
-        <div class="metric"><span class="num">100%</span><span class="lbl">ON-TIME DELIVERY</span></div>
-      </div>
-      <div class="role-stack"><span>STACK</span> &nbsp; Oracle RAD · PL/SQL · Banking Transaction Systems</div>
-    </article>
-
-    <!-- NIT Warangal -->
-    <article class="role reveal">
-      <div class="role-head">
-        <div>
-          <div class="role-co">NIT WARANGAL · RESEARCH</div>
-          <div class="role-title">Research Intern — Computer Vision</div>
-        </div>
-        <div class="role-when">MAY — JUL 2021</div>
-      </div>
-      <p class="role-desc">
-        Built a YOLO-based contactless biometric recognition pipeline using wrist bracelet patterns. Co-authored a peer-reviewed publication and learned what rigorous evaluation looks like under a researcher's eye.
-      </p>
-      <div class="role-meta">
-        <div class="metric"><span class="num">84.2%</span><span class="lbl">IoU · OBJECT DETECTION</span></div>
-        <div class="metric"><span class="num">0.81</span><span class="lbl">F1-SCORE</span></div>
-        <div class="metric"><span class="num">1</span><span class="lbl">PUBLICATION</span></div>
-      </div>
-      <div class="role-stack"><span>STACK</span> &nbsp; Python · TensorFlow · OpenCV · YOLO · Research Methodology</div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section id="systems">
-  <div class="wrap">
-    <div class="eyebrow reveal">03 — SYSTEMS</div>
-    <h2 class="section-title reveal">
-      Selected projects<br>
-      and  <span class="accent">research</span>.
-    </h2>
-    <p class="lede reveal">
-      Selected work across applied AI, machine learning, statistical analysis and embedded systems.
-    </p>
-
-    <a class="map-link" href="#map">Explore the project graph</a>
+      </details>
+      <details class="catalog">
+        <summary>All projects <span>9 in list view</span></summary>
+        <div id="systems" tabindex="-1"><a class="map-link" href="#map">Explore the project graph</a>
     <div class="proj-list">
       <article class="proj lab" id="forge">
         <div class="proj-id">LAB-01</div>
@@ -1100,7 +793,7 @@ footer .thesis {
           <p class="credit">Independent, AI-assisted follow-up to a course report by Khwab Kalra, Lisa Liu and Garvin Huang. Working research, not peer-reviewed.</p>
         </div>
       </article>
-      <article class="proj reveal">
+      <article class="proj">
          <div class="proj-id">ID-07</div>
          <div class="proj-body">
             <div class="name">Inference Engineering</div>
@@ -1110,7 +803,7 @@ footer .thesis {
          </div>
       </article>
        
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-01</div>
         <div class="proj-body">
           <div class="name">Financial Agent Harness</div>
@@ -1119,7 +812,7 @@ footer .thesis {
         </div>
       </article>
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-02</div>
         <div class="proj-body">
           <div class="name">Enterprise RAG Agent</div>
@@ -1128,7 +821,7 @@ footer .thesis {
         </div>
       </article>
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-03</div>
         <div class="proj-body">
           <div class="name">Multi-Agent Orchestration</div>
@@ -1137,7 +830,7 @@ footer .thesis {
         </div>
       </article>
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-04</div>
         <div class="proj-body">
           <div class="name">HFT Multi-Object Tracking</div>
@@ -1146,7 +839,7 @@ footer .thesis {
         </div>
       </article>
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-05</div>
         <div class="proj-body">
           <div class="name">Marketing &amp; Sales Regression</div>
@@ -1155,7 +848,7 @@ footer .thesis {
         </div>
       </article>
 
-      <article class="proj reveal">
+      <article class="proj">
         <div class="proj-id">ID-06</div>
         <div class="proj-body">
           <div class="name">I:APP — IoT Aid for Paralyzed Individuals</div>
@@ -1164,19 +857,93 @@ footer .thesis {
         </div>
       </article>
     </div>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- ============ EDUCATION ============ -->
-<section id="training">
+<section id="work" tabindex="-1">
   <div class="wrap">
-    <div class="eyebrow reveal">04 — TRAINING</div>
-    <h2 class="section-title reveal">
-      Where the<br>
-      foundations came from.
-    </h2>
+    <h2 class="section-title">Experience</h2>
+    <!-- Ericsson -->
+    <article class="role">
+      <div class="role-head">
+        <div>
+          <div class="role-co">ERICSSON GLOBAL INDIA · CURRENT</div>
+          <div class="role-title">AI & Intelligent Automation Engineer</div>
+        </div>
+        <div class="role-when">NOV 2023 — PRESENT</div>
+      </div>
+      <p class="role-desc">
+        Architecting the AI/ML platform that powers 50+ production services across Ericsson's enterprise stack. My work spans language models, distributed infrastructure and reliability.
+      </p>
+      <details class="fold">
+        <summary>Results and technical stack</summary>
+      <div class="role-meta">
+        <div class="metric"><span class="num">99.9%</span><span class="lbl">UPTIME · 50+ SERVICES</span></div>
+        <div class="metric"><span class="num">3 wk → 20 min</span><span class="lbl">DEPLOYMENT CYCLE</span></div>
+        <div class="metric"><span class="num">−35%</span><span class="lbl">MANUAL RECONCILIATION</span></div>
+        <div class="metric"><span class="num">−25%</span><span class="lbl">LLM TOKEN COSTS</span></div>
+        <div class="metric"><span class="num">1,600 hrs/yr</span><span class="lbl">SME WORKLOAD SAVED</span></div>
+        <div class="metric"><span class="num">+20%</span><span class="lbl">RESPONSE ACCURACY</span></div>
+      </div>
+      <div class="role-stack"><span>STACK</span> &nbsp; Python · LangChain · LangGraph · AWS Bedrock · SageMaker · ECS · Lambda · DynamoDB · PostgreSQL · Pinecone · PgVector · Docker · Kubernetes · Terraform · FastAPI · MLflow</div>
+      </details>
+    </article>
 
-    <article class="edu reveal">
+    <!-- Oracle -->
+    <article class="role">
+      <div class="role-head">
+        <div>
+          <div class="role-co">ORACLE FINANCIAL SERVICES · INTERNSHIP</div>
+          <div class="role-title">Software Engineering Intern</div>
+        </div>
+        <div class="role-when">JUN — JUL 2022</div>
+      </div>
+      <p class="role-desc">
+        Deployed seven enterprise banking applications on Oracle RAD with PL/SQL backends. Hardened transactional logic with proper error handling.
+      </p>
+      <details class="fold">
+        <summary>Results and technical stack</summary>
+      <div class="role-meta">
+        <div class="metric"><span class="num">7</span><span class="lbl">BANKING APPS SHIPPED</span></div>
+        <div class="metric"><span class="num">1 of 120</span><span class="lbl">SELECTED FOR INTERNSHIP</span></div>
+        <div class="metric"><span class="num">100%</span><span class="lbl">ON-TIME DELIVERY</span></div>
+      </div>
+      <div class="role-stack"><span>STACK</span> &nbsp; Oracle RAD · PL/SQL · Banking Transaction Systems</div>
+      </details>
+    </article>
+
+    <!-- NIT Warangal -->
+    <article class="role">
+      <div class="role-head">
+        <div>
+          <div class="role-co">NIT WARANGAL · RESEARCH</div>
+          <div class="role-title">Research Intern — Computer Vision</div>
+        </div>
+        <div class="role-when">MAY — JUL 2021</div>
+      </div>
+      <p class="role-desc">
+        Built a YOLO-based contactless biometric recognition pipeline using wrist bracelet patterns. Co-authored a peer-reviewed publication.
+      </p>
+      <details class="fold">
+        <summary>Results and technical stack</summary>
+      <div class="role-meta">
+        <div class="metric"><span class="num">84.2%</span><span class="lbl">IoU · OBJECT DETECTION</span></div>
+        <div class="metric"><span class="num">0.81</span><span class="lbl">F1-SCORE</span></div>
+        <div class="metric"><span class="num">1</span><span class="lbl">PUBLICATION</span></div>
+      </div>
+      <div class="role-stack"><span>STACK</span> &nbsp; Python · TensorFlow · OpenCV · YOLO · Research Methodology</div>
+      </details>
+    </article>
+  </div>
+</section>
+
+<section id="training" tabindex="-1">
+  <div class="wrap">
+    <h2 class="section-title">Education</h2>
+    <article class="edu">
       <div class="edu-head">
         <div class="edu-school">New York University · Tandon School of Engineering</div>
         <div class="edu-when">AUG 2026 — MAY 2028</div>
@@ -1184,17 +951,19 @@ footer .thesis {
       <div class="edu-degree">M.S. COMPUTER SCIENCE</div>
       <div class="edu-detail">
         <div>
-          <span class="label">GPA</span>
-          <span class="gpa">4.0 / 4.0 expected</span>
+          <span class="gpa">Current GPA: 3.22</span>
         </div>
         <div>
-          <span class="label">COURSEWORK</span>
+          <span class="label">COURSES TAKEN</span>
+          Fintech (Stern) · Modern Learning Theory · DAA
+          <details class="fold"><summary>Additional study topics</summary>
           Distributed Systems · Machine Learning · Deep Learning · Computer Vision · Data Structures &amp; Algorithms · Human-Computer Interaction
+          </details>
         </div>
       </div>
     </article>
 
-    <article class="edu reveal">
+    <article class="edu">
       <div class="edu-head">
         <div class="edu-school">National Institute of Technology · Hamirpur</div>
         <div class="edu-when">AUG 2019 — MAY 2023</div>
@@ -1212,7 +981,9 @@ footer .thesis {
       </div>
     </article>
 
-    <article class="edu reveal" style="border-bottom: 1px solid var(--rule);">
+    <details class="fold qualifications">
+      <summary>Certifications, scores and award</summary>
+    <article class="edu">
       <div class="edu-head">
         <div class="edu-school">Certifications &amp; Scores</div>
         <div class="edu-when">VERIFIED</div>
@@ -1236,22 +1007,60 @@ footer .thesis {
         </div>
       </div>
     </article>
+    </details>
+    <details class="fold">
+      <summary>Trajectory · education and work history</summary>
+      <div id="trajectory" tabindex="-1">
+    <div class="timeline">
+      <div class="timeline-row">
+        <div class="yr">2019 — 23</div>
+        <div class="what">B.Tech Electrical Engineering</div>
+        <div class="where">NIT HAMIRPUR</div>
+        <div class="note">Control systems, signal processing, microprocessors — a foundation in how hardware reasons about the physical world.</div>
+      </div>
+      <div class="timeline-row">
+        <div class="yr">2021</div>
+        <div class="what">Research Intern — Computer Vision</div>
+        <div class="where">NIT WARANGAL</div>
+        <div class="note">Deep learning object detection pipeline. 84.2% IoU, 0.81 F1. Published in contactless biometric recognition.</div>
+      </div>
+      <div class="timeline-row">
+        <div class="yr">2022</div>
+        <div class="what">Software Engineering Intern</div>
+        <div class="where">ORACLE FINANCIAL SERVICES</div>
+        <div class="note">Shipped seven enterprise banking applications. The first time engineering met a balance sheet.</div>
+      </div>
+      <div class="timeline-row">
+        <div class="yr">2023 — present</div>
+        <div class="what">AI & Intelligent Automation Engineer</div>
+        <div class="where">ERICSSON GLOBAL · NOIDA</div>
+        <div class="note">Architecting the AI platform behind 50+ production services. LangChain, LangGraph, Bedrock. Production LLM systems at scale.</div>
+      </div>
+      <div class="timeline-row">
+        <div class="yr">2026 — 28</div>
+        <div class="what">M.S. Computer Science</div>
+        <div class="where">NYU TANDON · NEW YORK</div>
+        <div class="note">Current GPA: 3.22</div>
+      </div>
+    </div>
+      </div>
+    </details>
   </div>
 </section>
 
 <!-- ============ CONTACT ============ -->
-<section class="contact" id="contact">
+<section class="contact" id="contact" tabindex="-1">
   <div class="wrap">
-    <h2 class="reveal">Let's talk.</h2>
+    <h2>Let's talk.</h2>
 
     <div class="contact-grid">
-      <div class="contact-block reveal">
+      <div class="contact-block">
         <h3>CONTACT</h3>
         <div class="name-big">Khwab Kalra</div>
         <div class="meta">
           New York, NY<br>
-          kk6194@nyu.edu<br>
-          Open to roles · Aug 2026
+          <a href="mailto:kk6194@nyu.edu">kk6194@nyu.edu</a><br>
+          Seeking a summer internship
         </div>
         <div style="margin-top: 28px;">
           <a href="resume.pdf" class="btn-resume" download>
@@ -1260,7 +1069,7 @@ footer .thesis {
         </div>
       </div>
 
-      <div class="contact-block reveal">
+      <div class="contact-block">
         <h3>ELSEWHERE</h3>
         <ul class="links">
           <li><span class="label">GITHUB</span><a href="https://github.com/Khwab-Kalra"><span class="v">github.com/Khwab-Kalra →</span></a></li>
@@ -1318,21 +1127,6 @@ footer .thesis {
     });
   })();
 
-  // Scroll reveal — IntersectionObserver, no library
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-in');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-in'));
-  }
 </script>
 
 <dialog id="reader" aria-labelledby="project-title">
